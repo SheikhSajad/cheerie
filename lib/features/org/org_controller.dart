@@ -136,10 +136,11 @@ class OrgController extends ChangeNotifier {
   }
 
   /// Aadhaar decision for a member (a person-level call, not tied to the chit).
-  Future<void> setKyc(String id, String status) async {
+  Future<bool> setKyc(String id, String status) async {
     await ws('chit_org_set_kyc', {'p_id': id, 'p_status': status});
     await refresh(quiet: true);
     _chan?.poke();
+    return true;
   }
 
   /// Calls a workspace-level RPC (no chit).
