@@ -1,0 +1,53 @@
+name: Build & deploy web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate platform folders
+        run: |
+          flutter create --org com.sbnapps --project-name cheerie --platforms android,ios,web .
+          rm -f test/widget_test.dart
+          sed -i 's#<title>cheerie</title>#<title>Cheerie</title>#; s#content="A new Flutter project."#content="Cheerie — chit funds with live draws."#' web/index.html
+          sed -i 's/"name": "cheerie"/"name": "Cheerie"/; s/"short_name": "cheerie"/"short_name": "Cheerie"/; s/"description": "A new Flutter project."/"description": "Chit funds with live draws."/' web/manifest.json
+
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - name: Analyze (errors only fail the build)
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter build web --release
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
