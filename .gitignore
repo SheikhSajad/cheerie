@@ -1,0 +1,22 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+.DS_Store
+
+# Generated platform folders are created by tool/setup.sh
+# (commit them later once you customise native code)
+/android/
+/ios/
+/web/
+/macos/
+/linux/
+/windows/
+/test/widget_test.dart

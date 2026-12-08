@@ -1,0 +1,50 @@
+name: cheerie
+description: Cheerie — run chit funds with live draws, Aadhaar-verified members and WhatsApp reminders. Android, iOS and web from one codebase.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: '>=3.27.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.8.0
+  flutter_riverpod: ^2.5.1
+  shared_preferences: ^2.3.2
+  google_fonts: ^6.2.1
+  intl: ^0.19.0
+  url_launcher: ^6.3.0
+  mobile_scanner: ^6.0.2
+  image_picker: ^1.1.2
+  flutter_webrtc: ^0.12.5
+  record: ^5.1.2
+  just_audio: ^0.9.42
+  path_provider: ^2.1.4
+  http: ^1.2.2
+  cross_file: ^0.3.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/icon.png
+
+flutter_launcher_icons:
+  image_path: assets/icon/icon.png
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  adaptive_icon_background: '#4A2FD0'
+  adaptive_icon_foreground: assets/icon/icon_foreground.png
+  web:
+    generate: true
+    image_path: assets/icon/icon.png
+    background_color: '#4A2FD0'
+    theme_color: '#4A2FD0'
