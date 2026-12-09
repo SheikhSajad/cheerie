@@ -40,6 +40,9 @@ const _messages = <String, String>{
   'OTHER_ORGANISER': 'This member was registered by another organiser, so only they can change these details.',
   'TOO_MANY_CHITS': 'You have reached the limit of 50 chits.',
   'TRY_LATER': 'Too many sign-ups right now — please try again in a while.',
+  'BILL_OVERDUE': "This chit's Kitty bill is overdue — pay it in Settings → Billing to start the live draw.",
+  'BILL_NOT_DUE': 'This bill is already paid or being checked.',
+  'NOT_ADMIN': 'Only SBNApps admins can do this.',
   'SERVER_ERROR': 'Something went wrong on our side — please try again.',
 };
 

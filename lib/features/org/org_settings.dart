@@ -7,6 +7,8 @@ import '../../core/plan.dart';
 import '../../core/session.dart';
 import '../../widgets/common.dart';
 import 'org_controller.dart';
+import 'admin_screen.dart';
+import 'org_billing.dart';
 import 'plan_form.dart';
 
 class OrgSettings extends ConsumerWidget {
@@ -32,6 +34,8 @@ class OrgSettings extends ConsumerWidget {
       const Section('This chit'),
       tile(Icons.tune_rounded, 'Chit plan', '${inr(p.monthly)} × ${p.months} months · draws on ${p.dates.map(ord).join(' & ')} at ${fmtTime(p.evDate(0))}',
           () => Navigator.push(context, MaterialPageRoute(builder: (_) => PlanScreen(plan: p)))),
+      tile(Icons.receipt_long_rounded, 'Billing', c.billOverdue ? 'Overdue — tap to pay' : (c.billDue > 0 ? '${inr(c.billDue)} due' : '${inr(5)} per member per month · first month free'),
+          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OrgBilling())), color: c.billOverdue ? C.bad : null),
       tile(Icons.delete_outline_rounded, 'Delete this chit', 'Only possible before the first draw', () async {
         if (!await confirm(context, 'Delete ${p.name}?', body: 'Members stay registered in your other chits. This cannot be undone.', yes: 'Delete', danger: true)) return;
         if (context.mounted) await guard(context, c.deleteChit, ok: 'Chit deleted');
@@ -42,13 +46,17 @@ class OrgSettings extends ConsumerWidget {
         _rename(context, c);
       }),
       tile(Icons.admin_panel_settings_rounded, 'Organisers', 'People who can manage your chits', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OrganisersScreen()))),
+      if (c.isAdmin) ...[
+        const Section('SBNApps'),
+        tile(Icons.admin_panel_settings_rounded, 'Admin: all bills', 'Confirm payments, set your UPI ID', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminScreen()))),
+      ],
       const Section('Account'),
       tile(Icons.password_rounded, 'Change password', 'Signed in as ${c.organiser}', () => _password(context, c)),
       tile(Icons.logout_rounded, 'Log out', null, () async {
         if (await confirm(context, 'Log out?', yes: 'Log out')) await ref.read(sessionProvider).logout();
       }, color: C.bad),
       const SizedBox(height: 12),
-      const Center(child: Text('Cheerie · by SBNApps', style: TextStyle(color: C.muted, fontSize: 12))),
+      const Center(child: Text('Kitty · by SBNApps', style: TextStyle(color: C.muted, fontSize: 12))),
     ]);
   }
 

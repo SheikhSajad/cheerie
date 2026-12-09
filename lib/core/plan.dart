@@ -19,6 +19,12 @@ class Plan {
   String? get upiId => c['upi_id'] as String?;
   String? get organiserWa => c['organiser_wa'] as String?;
   String get liveChannel => c['live_channel'] as String;
+
+  /// Kitty app fee per member per month, when the organiser passes it on to members.
+  static const appFeeRate = 5;
+  String get feeMode => (c['fee_mode'] ?? 'pass') as String;
+  int get appFee => feeMode == 'pass' ? appFeeRate : 0;
+  int get instalment => monthly + appFee;
   DateTime get startMonth {
     final p = (c['start_month'] as String).split('-');
     return DateTime(int.parse(p[0]), int.parse(p[1]), 1);

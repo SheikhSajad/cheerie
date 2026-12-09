@@ -26,6 +26,21 @@ class OrgController extends ChangeNotifier {
   bool get isOwner => role == 'owner';
   String get teamName => (home['team_name'] ?? '') as String;
   List<Map<String, dynamic>> get chits => asList(home['chits']);
+  bool get isAdmin => home['is_admin'] == true;
+
+  // Kitty billing for the open chit
+  Map<String, dynamic> billing = {};
+  bool get billOverdue => billing['overdue'] == true;
+  List<Map<String, dynamic>> get bills => asList(billing['bills']);
+  int get billDue => bills.where((b) => b['status'] == 'due').fold(0, (a, b) => a + (b['amount'] as num).toInt());
+
+  Future<void> loadBilling() async {
+    if (chitId == null) return;
+    try {
+      billing = asMap(await api.rpc('chit_org_billing', {'p_token': token, 'p_chit': chitId}));
+      _notify();
+    } catch (_) {}
+  }
 
   // open chit
   String? chitId;
@@ -89,6 +104,7 @@ class OrgController extends ChangeNotifier {
       s = ChitState(r);
       _paid = (r['payments'] as List? ?? const []).map((e) => '${e[0]}:${e[1]}').toSet();
       error = null;
+      if (!quiet || billing.isEmpty) loadBilling();
       _ensureChannel();
       _spinEnd?.cancel();
       final v = LiveView.of(s!.live);
@@ -120,6 +136,7 @@ class OrgController extends ChangeNotifier {
     _teardownChannel();
     chitId = id;
     s = null;
+    billing = {};
     loading = true;
     await ChitPref.set(id);
     _notify();
@@ -194,7 +211,7 @@ class OrgController extends ChangeNotifier {
   }
 
   // ---------- live draw ----------
-  String get _lvKey => 'cheerie_lv_$chitId';
+  String get _lvKey => 'kitty_lv_$chitId';
 
   Future<void> _saveTimeline() async {
     final p = await SharedPreferences.getInstance();

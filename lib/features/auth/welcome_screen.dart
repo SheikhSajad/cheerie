@@ -25,7 +25,7 @@ class WelcomeScreen extends StatelessWidget {
                     child: Image.asset('assets/icon/icon.png', width: 112, height: 112),
                   ),
                   const SizedBox(height: 20),
-                  const Text('Cheerie', style: TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.w800, letterSpacing: -.5)),
+                  const Text('Kitty', style: TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.w800, letterSpacing: -.5)),
                   const SizedBox(height: 8),
                   Text('Your chit fund — draws, payments and reminders in one place.',
                       textAlign: TextAlign.center, style: TextStyle(color: Colors.white.withValues(alpha: .85), fontSize: 15)),

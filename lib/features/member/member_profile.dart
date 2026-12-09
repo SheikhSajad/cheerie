@@ -58,7 +58,7 @@ class MemberProfile extends ConsumerWidget {
           label: const Text('Log out'),
         ),
         const SizedBox(height: 12),
-        const Center(child: Text('Cheerie · by SBNApps', style: TextStyle(color: C.muted, fontSize: 12))),
+        const Center(child: Text('Kitty · by SBNApps', style: TextStyle(color: C.muted, fontSize: 12))),
       ]),
     );
   }

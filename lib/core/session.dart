@@ -16,8 +16,8 @@ class SessionController extends ChangeNotifier {
 
   Future<void> load() async {
     final p = await SharedPreferences.getInstance();
-    token = p.getString('cheerie_token');
-    final r = p.getString('cheerie_role');
+    token = p.getString('kitty_token');
+    final r = p.getString('kitty_role');
     role = r == 'organiser' ? Role.organiser : r == 'member' ? Role.member : null;
     ready = true;
     notifyListeners();
@@ -27,8 +27,8 @@ class SessionController extends ChangeNotifier {
     token = t;
     role = r;
     final p = await SharedPreferences.getInstance();
-    await p.setString('cheerie_token', t);
-    await p.setString('cheerie_role', r.name);
+    await p.setString('kitty_token', t);
+    await p.setString('kitty_role', r.name);
     notifyListeners();
   }
 
@@ -37,9 +37,9 @@ class SessionController extends ChangeNotifier {
     token = null;
     role = null;
     final p = await SharedPreferences.getInstance();
-    await p.remove('cheerie_token');
-    await p.remove('cheerie_role');
-    await p.remove('cheerie_chit');
+    await p.remove('kitty_token');
+    await p.remove('kitty_role');
+    await p.remove('kitty_chit');
     notifyListeners();
     if (remote && t != null) {
       try {
@@ -53,6 +53,6 @@ final sessionProvider = ChangeNotifierProvider<SessionController>((ref) => Sessi
 
 /// Remembers the last opened chit per device.
 class ChitPref {
-  static Future<String?> get() async => (await SharedPreferences.getInstance()).getString('cheerie_chit');
-  static Future<void> set(String id) async => (await SharedPreferences.getInstance()).setString('cheerie_chit', id);
+  static Future<String?> get() async => (await SharedPreferences.getInstance()).getString('kitty_chit');
+  static Future<void> set(String id) async => (await SharedPreferences.getInstance()).setString('kitty_chit', id);
 }

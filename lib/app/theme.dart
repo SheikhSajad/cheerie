@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Cheerie colours: violet + a warm "sun" for winners.
+/// Kitty colours: violet + a warm "sun" for winners.
 class C {
   static const violet = Color(0xFF4A2FD0);
   static const violetLight = Color(0xFF6D4AFF);
@@ -25,7 +25,7 @@ class C {
   );
 }
 
-ThemeData cheerieTheme() {
+ThemeData kittyTheme() {
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(seedColor: C.violet, primary: C.violet, secondary: C.sun, surface: C.card),

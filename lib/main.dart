@@ -9,18 +9,18 @@ import 'core/config.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(url: AppConfig.supabaseUrl, anonKey: AppConfig.supabaseAnonKey);
-  runApp(const ProviderScope(child: CheerieApp()));
+  runApp(const ProviderScope(child: KittyApp()));
 }
 
-class CheerieApp extends StatelessWidget {
-  const CheerieApp({super.key});
+class KittyApp extends StatelessWidget {
+  const KittyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
-      theme: cheerieTheme(),
+      theme: kittyTheme(),
       home: const Root(),
     );
   }

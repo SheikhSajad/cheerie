@@ -6,6 +6,7 @@ import '../../core/format.dart';
 import '../../widgets/common.dart';
 import '../member/member_results.dart';
 import 'org_controller.dart';
+import 'org_billing.dart';
 import 'org_reminders.dart';
 
 class OrgHome extends ConsumerWidget {
@@ -45,6 +46,19 @@ class OrgHome extends ConsumerWidget {
             ],
           ]),
         ),
+        if (c.billOverdue) ...[
+          const SizedBox(height: 12),
+          Card(
+            color: const Color(0xFFFDECEC),
+            child: ListTile(
+              leading: const Icon(Icons.receipt_long_rounded, color: C.bad),
+              title: Text('App bill overdue · ${inr(c.billDue)}', style: const TextStyle(fontWeight: FontWeight.w800)),
+              subtitle: const Text('Pay to keep running live draws'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OrgBilling())),
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
         Row(children: [
           Stat('Members', '$n'),

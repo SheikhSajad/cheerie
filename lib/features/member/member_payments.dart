@@ -24,7 +24,7 @@ class MemberPayments extends ConsumerWidget {
         toast(context, 'Your organiser has not added a UPI ID — pay them directly.');
         return;
       }
-      final ok = await openUpi(upiId: upi, payee: s.teamName, amount: p.monthly, note: '${p.name} ${p.monthName(m)} #${c.me['no']}');
+      final ok = await openUpi(upiId: upi, payee: s.teamName, amount: p.instalment, note: '${p.name} ${p.monthName(m)} #${c.me['no']}');
       if (!ok && context.mounted) toast(context, 'No UPI app found. UPI ID: $upi');
     }
 
@@ -35,10 +35,11 @@ class MemberPayments extends ConsumerWidget {
           const Padding(padding: EdgeInsets.fromLTRB(4, 8, 4, 16), child: Text('Payments', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800))),
           HeroCard(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(due.isEmpty ? 'All caught up ✓' : '${inr(p.monthly * due.length)} due',
+              Text(due.isEmpty ? 'All caught up ✓' : '${inr(p.instalment * due.length)} due',
                   style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: Colors.white)),
               const SizedBox(height: 4),
-              Text('${paid.length} of ${p.months} months paid · ${inr(p.monthly)} a month', style: const TextStyle(color: Colors.white70)),
+              Text('${paid.length} of ${p.months} months paid · ${inr(p.instalment)} a month', style: const TextStyle(color: Colors.white70)),
+              if (p.appFee > 0) Text('${inr(p.monthly)} instalment + ${inr(p.appFee)} Kitty app fee', style: const TextStyle(color: Colors.white70, fontSize: 12)),
               if (due.isNotEmpty && (p.upiId ?? '').isNotEmpty) ...[
                 const SizedBox(height: 14),
                 FilledButton.icon(
@@ -69,8 +70,8 @@ class MemberPayments extends ConsumerWidget {
                   title: Text(p.monthName(m), style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text(isPaid ? 'Paid' : (future ? 'Upcoming' : 'Due')),
                   trailing: !isPaid && !future && (p.upiId ?? '').isNotEmpty
-                      ? TextButton(onPressed: () => pay(m), child: Text('Pay ${inr(p.monthly)}'))
-                      : Text(inr(p.monthly), style: const TextStyle(fontWeight: FontWeight.w700)),
+                      ? TextButton(onPressed: () => pay(m), child: Text('Pay ${inr(p.instalment)}'))
+                      : Text(inr(p.instalment), style: const TextStyle(fontWeight: FontWeight.w700)),
                 ),
               ),
             );
@@ -80,7 +81,7 @@ class MemberPayments extends ConsumerWidget {
             WaButton(
               label: 'Tell the organiser I paid',
               onPressed: () => openWhatsApp(p.organiserWa,
-                  'I have paid ${inr(p.monthly)} for ${p.monthName(due.isEmpty ? s.curMonth : due.first)} — ${c.me['name']} (member #${c.me['no']}), ${p.name}.'),
+                  'I have paid ${inr(p.instalment)} for ${p.monthName(due.isEmpty ? s.curMonth : due.first)} — ${c.me['name']} (member #${c.me['no']}), ${p.name}.'),
             ),
           ],
         ]),

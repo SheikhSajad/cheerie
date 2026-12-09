@@ -1,4 +1,4 @@
-# Cheerie
+# Kitty
 
 Chit funds with live draws, Aadhaar-verified members and WhatsApp reminders.
 **One Flutter codebase** for Android, iOS and the web, with two roles in the same app:
@@ -27,10 +27,10 @@ flutter run                # phone or simulator
 
 `tool/setup.sh` is safe to re-run. It:
 
-- generates the platform folders (`com.sbnapps.cheerie`)
+- generates the platform folders (`com.sbnapps.kitty`)
 - adds Android `CAMERA`, `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS` and `INTERNET` permissions, with minSdk 23
 - adds the iOS camera, microphone and photo usage text, and sets iOS 13
-- generates the Cheerie icons from `assets/icon/`
+- generates the Kitty icons from `assets/icon/`
 
 The platform folders are git-ignored until you customise native code. Remove the lines from `.gitignore` when you do.
 
@@ -50,7 +50,7 @@ For the web build on a sub-path, add `--base-href /path/`. Live audio needs HTTP
 lib/
   main.dart                 Supabase init, MaterialApp
   app/root.dart             picks Welcome / Member / Organiser by session
-  app/theme.dart            Cheerie colours (violet #4A2FD0, sun #FFB020)
+  app/theme.dart            Kitty colours (violet #4A2FD0, sun #FFB020)
   core/                     config, API wrapper, error texts, session, plan maths, WhatsApp texts
   live/channel.dart         Supabase Realtime room: poke / sig / presence
   live/audio.dart           WebRTC organiser → members (Broadcaster / Listener)

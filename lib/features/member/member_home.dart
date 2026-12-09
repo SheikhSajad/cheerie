@@ -85,7 +85,7 @@ class MemberHome extends ConsumerWidget {
             child: ListTile(
               leading: Icon(paidNow ? Icons.check_circle_rounded : Icons.schedule_rounded, color: paidNow ? C.ok : C.warn),
               title: Text('${p.monthName(m)} instalment', style: const TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: Text(paidNow ? 'Paid · ${inr(p.monthly)}' : '${inr(p.monthly)} due'),
+              subtitle: Text(paidNow ? 'Paid · ${inr(p.instalment)}' : '${inr(p.instalment)} due'),
               trailing: paidNow ? null : TextButton(onPressed: () => onTab(2), child: const Text('Pay')),
             ),
           ),

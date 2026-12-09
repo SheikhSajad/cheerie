@@ -2,7 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'errors.dart';
 
-/// Thin wrapper over the Cheerie server API: Postgres RPC functions
+/// Thin wrapper over the Kitty server API: Postgres RPC functions
 /// (public.chit_*) and the `chit` edge function.
 class Api {
   SupabaseClient get _c => Supabase.instance.client;

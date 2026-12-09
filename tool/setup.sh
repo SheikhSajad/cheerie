@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 echo "▸ Flutter $(flutter --version | head -1)"
 
 # 1. Platform folders (keeps lib/, pubspec.yaml and assets untouched)
-flutter create --org com.sbnapps --project-name cheerie --platforms android,ios,web . >/dev/null
+flutter create --org com.sbnapps --project-name kitty --platforms android,ios,web . >/dev/null
 rm -f test/widget_test.dart   # template test refers to a counter app
 
 # 2. Android: permissions + minSdk 23 (WebRTC / recorder need it)
@@ -17,7 +17,7 @@ for perm in INTERNET CAMERA RECORD_AUDIO MODIFY_AUDIO_SETTINGS; do
   grep -q "android.permission.$perm\"" "$MANIFEST" || \
     perl -0pi -e "s#<application#<uses-permission android:name=\"android.permission.$perm\"/>\n    <application#" "$MANIFEST"
 done
-perl -pi -e 's/android:label="cheerie"/android:label="Cheerie"/' "$MANIFEST"
+perl -pi -e 's/android:label="kitty"/android:label="Kitty"/' "$MANIFEST"
 # UPI and WhatsApp deep links need package visibility on Android 11+
 grep -q '<queries>' "$MANIFEST" && ! grep -q 'scheme="upi"' "$MANIFEST" && \
   perl -0pi -e 's#<queries>#<queries>\n        <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="upi"/></intent>\n        <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent>#' "$MANIFEST"
@@ -30,10 +30,10 @@ done
 PLIST=ios/Runner/Info.plist
 add_plist() { /usr/libexec/PlistBuddy -c "Add :$1 string $2" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :$1 $2" "$PLIST"; }
 if [ -x /usr/libexec/PlistBuddy ]; then
-  add_plist NSCameraUsageDescription "Cheerie uses the camera to scan your Aadhaar QR code."
-  add_plist NSMicrophoneUsageDescription "Cheerie uses the microphone so organisers can speak live during draws."
-  add_plist NSPhotoLibraryUsageDescription "Cheerie lets you pick a photo of your Aadhaar card."
-  add_plist CFBundleDisplayName "Cheerie"
+  add_plist NSCameraUsageDescription "Kitty uses the camera to scan your Aadhaar QR code."
+  add_plist NSMicrophoneUsageDescription "Kitty uses the microphone so organisers can speak live during draws."
+  add_plist NSPhotoLibraryUsageDescription "Kitty lets you pick a photo of your Aadhaar card."
+  add_plist CFBundleDisplayName "Kitty"
   /usr/libexec/PlistBuddy -c "Delete :LSApplicationQueriesSchemes" "$PLIST" 2>/dev/null || true
   /usr/libexec/PlistBuddy -c "Add :LSApplicationQueriesSchemes array" "$PLIST"
   i=0; for s in upi whatsapp https; do /usr/libexec/PlistBuddy -c "Add :LSApplicationQueriesSchemes:$i string $s" "$PLIST"; i=$((i+1)); done
@@ -45,8 +45,8 @@ if [ -f ios/Podfile ]; then
 fi
 
 # 4. Web: title and description
-sed -i.bak 's#<title>cheerie</title>#<title>Cheerie</title>#; s#content="A new Flutter project."#content="Cheerie — chit funds with live draws."#' web/index.html && rm -f web/index.html.bak
-sed -i.bak 's/"name": "cheerie"/"name": "Cheerie"/; s/"short_name": "cheerie"/"short_name": "Cheerie"/' web/manifest.json && rm -f web/manifest.json.bak
+sed -i.bak 's#<title>kitty</title>#<title>Kitty</title>#; s#content="A new Flutter project."#content="Kitty — chit funds with live draws."#' web/index.html && rm -f web/index.html.bak
+sed -i.bak 's/"name": "kitty"/"name": "Kitty"/; s/"short_name": "kitty"/"short_name": "Kitty"/' web/manifest.json && rm -f web/manifest.json.bak
 
 # 5. Packages, icons, analyzer
 flutter pub get

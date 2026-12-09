@@ -125,7 +125,7 @@ class NoChits extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = ref.watch(orgProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(c.teamName.isEmpty ? 'Cheerie' : c.teamName), actions: [
+      appBar: AppBar(title: Text(c.teamName.isEmpty ? 'Kitty' : c.teamName), actions: [
         TextButton(onPressed: () => ref.read(sessionProvider).logout(), child: const Text('Log out')),
       ]),
       body: Center(
