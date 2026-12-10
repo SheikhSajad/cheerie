@@ -7,6 +7,7 @@ import '../../core/plan.dart';
 import '../../core/session.dart';
 import '../../widgets/common.dart';
 import 'org_controller.dart';
+import 'admin_people.dart';
 import 'admin_screen.dart';
 import 'org_billing.dart';
 import 'plan_form.dart';
@@ -48,6 +49,7 @@ class OrgSettings extends ConsumerWidget {
       tile(Icons.admin_panel_settings_rounded, 'Organisers', 'People who can manage your chits', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OrganisersScreen()))),
       if (c.isAdmin) ...[
         const Section('SBNApps'),
+        tile(Icons.groups_rounded, 'Admin: members & organisers', 'Everyone on Kitty, across all groups', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPeopleScreen()))),
         tile(Icons.admin_panel_settings_rounded, 'Admin: all bills', 'Confirm payments, set your UPI ID', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminScreen()))),
       ],
       const Section('Account'),
